@@ -1,0 +1,37 @@
+job:
+  name: template_job
+
+bundle:
+  local_path: dist/colab/{job_name}.tar.gz
+  upload_target: gdrive:my-project/bundles/{bundle_name}
+  drive_path: /content/drive/MyDrive/my-project/bundles/{bundle_name}
+  excludes:
+    - .git
+    - .venv
+    - .pytest_cache
+    - __pycache__
+    - .mypy_cache
+    - runs
+    - dist
+
+colab:
+  auth: true
+  mount_drive: true
+  drive_root: /content/drive/MyDrive/my-project
+  checkout_dir: /content/my-project
+  workdir: /content/my-project
+
+run:
+  argv:
+    - python
+    - your_script.py
+    - --example
+    - value
+
+pull:
+  drive_run_dir: gdrive:my-project/runs/{job_name}
+  local_run_dir: runs/{job_name}
+  summary: generic
+  summary_files:
+    - reports/summary.json
+    - logs/run.log

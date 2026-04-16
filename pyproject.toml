@@ -1,0 +1,23 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "colab-orchestrator"
+version = "0.1.0"
+description = "Reusable batch-style Google Colab orchestration for repo bundles, Drive sync, and pull summaries."
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+  "PyYAML>=6.0",
+]
+
+[project.scripts]
+colab-job = "colab_orchestrator.job:main"
+colab-control = "colab_orchestrator.control:main"
+
+[tool.setuptools]
+package-dir = {"" = "src"}
+
+[tool.setuptools.packages.find]
+where = ["src"]
